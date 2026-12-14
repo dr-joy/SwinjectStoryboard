@@ -11,28 +11,28 @@ import ObjectiveC
 #if canImport(UIKit)
 import UIKit
 
-private var uivcRegistrationNameKey: String = "UIViewController.swinjectRegistrationName"
-private var uivcWasInjectedKey: String = "UIViewController.wasInjected"
+private var uivcRegistrationNameKey: UInt8 = 0
+private var uivcWasInjectedKey: UInt8 = 0
 
 extension UIViewController: RegistrationNameAssociatable, InjectionVerifiable {
     public var swinjectRegistrationName: String? {
-        get { return getAssociatedString(key: uivcRegistrationNameKey) }
-        set { setAssociatedString(newValue, key: uivcRegistrationNameKey) }
+        get { return getAssociatedString(key: &uivcRegistrationNameKey) }
+        set { setAssociatedString(newValue, key: &uivcRegistrationNameKey) }
     }
 
     public var wasInjected: Bool {
-        get { return getAssociatedBool(key: uivcWasInjectedKey) ?? false }
-        set { setAssociatedBool(newValue, key: uivcWasInjectedKey) }
+        get { return getAssociatedBool(key: &uivcWasInjectedKey) ?? false }
+        set { setAssociatedBool(newValue, key: &uivcWasInjectedKey) }
     }
 }
 
 #elseif canImport(Cocoa)
 import Cocoa
 
-private var nsvcRegistrationNameKey: String = "NSViewController.swinjectRegistrationName"
-private var nswcRegistrationNameKey: String = "NSWindowController.swinjectRegistrationName"
-private var nsvcWasInjectedKey: String = "NSViewController.wasInjected"
-private var nswcWasInjectedKey: String = "NSWindowController.wasInjected"
+private var nsvcRegistrationNameKey: UInt8 = 0
+private var nswcRegistrationNameKey: UInt8 = 0
+private var nsvcWasInjectedKey: UInt8 = 0
+private var nswcWasInjectedKey: UInt8 = 0
 
 extension NSViewController: RegistrationNameAssociatable, InjectionVerifiable {
     internal var swinjectRegistrationName: String? {
